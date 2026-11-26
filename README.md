@@ -19,7 +19,8 @@ A custom, high-reliability development platform featuring the **STM32G431CBT6** 
 
 <!-- Placeholder for PCB 3D Render / Hardware Photos -->
 *Hardware Photos & Renders:*
-*(Insert your board photo / KiCad 3D render here: `![Board Top](docs/board_top.png)`)*
+*[STM32Dev.pdf](https://github.com/user-attachments/files/35482550/STM32Dev.pdf)
+*
 
 ---
 
