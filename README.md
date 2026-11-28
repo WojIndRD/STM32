@@ -18,7 +18,7 @@ A custom, high-reliability development platform featuring the **STM32G431CBT6** 
   - Fully hand-soldered using precision micro-soldering equipment and hot-air rework techniques.
 
 <!-- Placeholder for PCB 3D Render / Hardware Photos -->
-*Hardware Photos & Renders:*
+
 *<img width="743" height="515" alt="image" src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" />
 
 *
