@@ -25,14 +25,12 @@ A custom, high-reliability development platform featuring the **STM32G431CBT6** 
 
 ---
 
-## 💻 Microcontroller & Peripherals
+### 🎯 Microcontroller & Hardware Allocation
+The **STM32G431CBT6** was selected specifically for its rich analog and motor-control peripheral set:
 
-The **STM32G431CBT6** is tailored for real-time digital power conversion, motor control, and mixed-signal instrumentation:
-- **Core:** Arm® 32-bit Cortex®-M4 with FPU (up to 170 MHz).
-- **Memory:** 128 KB Flash, 32 KB SRAM with parity bit.
-- **Advanced Analog:** Integrated operational amplifiers, high-speed comparators, and 12-bit ADCs (up to 4 MSPS).
-- **Connectivity:** Fast I2C, SPI, USART, and CAN-FD interfaces broken out to 2.54 mm standard pin headers.
-
+* **Target Application:** High-speed motion control and CAN-bus telemetry.
+* **On-Board Interfaces:** FDCAN interface connected directly to an on-board physical transceiver (`SN65HVD230`) with bidirectional TVS diode protection.
+* **I/O Routing:** Motor control timers (PWM), quadrature encoder inputs, mixed-signal analog (ADC/DAC), and serial interfaces (I2C/SPI/USART) routed to 2.54 mm headers for platform modularity.
 ---
 
 ## ⚡ Firmware: Pure Bare-Metal C (No HAL)
