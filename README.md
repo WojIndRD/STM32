@@ -30,9 +30,7 @@ The core board houses the microcontroller along with the necessary supporting ci
 
 | KiCad Schematic | Assembled Hardware |
 | :---: | :---: |
-|<img  src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" width="450" alt="Core Board Schematic" />|
-
-<img  alt="1796498860404-e2eb4d0b-1217-4f80-bba1-ea8793aa44b9-17964987620663355218267236988821" src="https://github.com/user-attachments/assets/ee2353ba-7625-4f43-acd7-59888447ba22" width="300" alt="Assembled Core Board" />|
+|<img  src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" width="450" alt="Core Board Schematic" />|<img  alt="1796498860404-e2eb4d0b-1217-4f80-bba1-ea8793aa44b9-17964987620663355218267236988821" src="https://github.com/user-attachments/assets/ee2353ba-7625-4f43-acd7-59888447ba22" width="300" alt="Assembled Core Board" />|
 
 | *MCU core and power routing in KiCad* | *Physical 4-layer assembled prototype* |
 
