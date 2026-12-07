@@ -51,79 +51,84 @@ All peripheral drivers and system initialization routines are written **from scr
 - **Philosophy:** No STM32Cube HAL or LL (Low-Layer) libraries. Direct manipulation of memory-mapped peripheral control registers via standard **CMSIS** core headers.
 - **Clock Tree Configuration:** Manual PLL setup to drive the MCU at max operating frequency (170 MHz) directly via the `RCC` registers.
 - **Deterministic Execution:** Zero abstraction overhead, minimal Flash footprint, and cycle-accurate peripheral management (GPIO, Timers, Interrupts via NVIC).
-
 ```c
-/* Example: Direct register access for GPIO initialization */
-#define RCC_APB1EN1 (*(volatile unsigned int*)(0x40021058))//Flash i Timer
-#define RCC_AHB2EN  (*(volatile unsigned int*)(0x4002104C))//GPIO
+#define RCC_APB1EN1 (*(volatile unsigned int*)(0x40021058)) // Peripheral clock enable for TIM6
+#define RCC_AHB2EN   (*(volatile unsigned int*)(0x4002104C)) // Peripheral clock enable for GPIOC
 
-#define GPIOC_MODER (*(volatile unsigned int*)(0x48000800))
-#define GPIOC_ODR   (*(volatile unsigned int*)(0x48000814))
-#define GPIOC_PUDR  (*(volatile unsigned int*)(0x4800080C))
-#define GPIOC_IDR   (*(volatile unsigned int*)(0x48000810))
+#define GPIOC_MODER  (*(volatile unsigned int*)(0x48000800)) // Port C Mode Register
+#define GPIOC_ODR    (*(volatile unsigned int*)(0x48000814)) // Port C Output Data Register
+#define GPIOC_PUDR   (*(volatile unsigned int*)(0x4800080C)) // Port C Pull-up/Pull-down Register
+#define GPIOC_IDR    (*(volatile unsigned int*)(0x48000810)) // Port C Input Data Register
 
-#define NIVC_ISER1 (*(volatile unsigned int*)(0xE000E104))
+#define NIVC_ISER1   (*(volatile unsigned int*)(0xE000E104)) // NVIC Interrupt Set-Enable Register 1
 
-#define TIM6_CR1   (*(volatile unsigned int*)(0x40001000))
-#define TIM6_DIER  (*(volatile unsigned int*)(0x4000100C))
-#define TIM6_SR    (*(volatile unsigned int*)(0x40001010))
-#define TIM6_PSC   (*(volatile unsigned int*)(0x40001028))
-#define TIM6_ARR   (*(volatile unsigned int*)(0x4000102C))
+#define TIM6_CR1     (*(volatile unsigned int*)(0x40001000)) // TIM6 Control Register 1
+#define TIM6_DIER    (*(volatile unsigned int*)(0x4000100C)) // TIM6 DMA/Interrupt Enable Register
+#define TIM6_SR      (*(volatile unsigned int*)(0x40001010)) // TIM6 Status Register
+#define TIM6_PSC     (*(volatile unsigned int*)(0x40001028)) // TIM6 Prescaler Register
+#define TIM6_ARR     (*(volatile unsigned int*)(0x4000102C)) // TIM6 Auto-Reload Register
 
-volatile int pushed = 0;
-volatile int led = 0;
-volatile int counter = 0;
+volatile int pushed = 0;   // Button latch state flag
+volatile int led = 0;      // LED blinking mode enable flag
+volatile int counter = 0;  // Software prescaler counter for blink frequency
+
 int main(void)
 {
-	RCC_APB1EN1 |= (1U << 4);
-	RCC_AHB2EN  |= (1U << 2);
+    // Enable peripheral clocks for TIM6 and GPIOC
+    RCC_APB1EN1 |= (1U << 4);
+    RCC_AHB2EN  |= (1U << 2);
 
-	GPIOC_MODER &= ~(15U << 26);
-	GPIOC_MODER |=  (1U << 26);
-	GPIOC_PUDR  &= ~(3U << 28);
-	GPIOC_PUDR  |= (1U << 28);
+    // Configure PC13 as Output and PC14 as Input with Pull-Up
+    GPIOC_MODER &= ~(15U << 26); // Clear mode bits for PC13 and PC14
+    GPIOC_MODER |=  (1U << 26);  // Set PC13 as general purpose output mode
+    GPIOC_PUDR  &= ~(3U << 28);  // Clear pull-up/pull-down bits for PC14
+    GPIOC_PUDR  |=  (1U << 28);  // Enable internal pull-up resistor on PC14
 
-	TIM6_DIER   |=  (1U << 0);
-	TIM6_PSC    =   15999;
-	TIM6_ARR    =   20;
-	TIM6_CR1    |=  (1U << 0);
+    // Configure basic timer TIM6 timebase
+    TIM6_DIER   |= (1U << 0);    // Enable Update Interrupt (UIE)
+    TIM6_PSC     = 15999;        // Prescaler: divide clock by 16000
+    TIM6_ARR     = 20;           // Auto-reload: set overflow period
+    TIM6_CR1    |= (1U << 0);    // Enable Counter (CEN)
 
-	NIVC_ISER1  |= (1U << 22);
+    // Enable TIM6 global interrupt in NVIC (Position 54 -> Bit 22 in ISER1)
+    NIVC_ISER1  |= (1U << 22);
 
-   while(1)
-   {
-
-   }
+    while(1)
+    {
+        // Infinite loop: CPU is free, all logic executed in ISR
+    }
 }
+
+// TIM6 Interrupt Service Routine
 void TIM6_DACUNDER_IRQHandler(void)
 {
-	TIM6_SR = 0;
-	if(((GPIOC_IDR & (1U << 14)) == 0) && (pushed == 0))
-	{
-		pushed = 1;
-		led = !led;
+    TIM6_SR = 0; // Clear timer update interrupt flag
 
-	}
-	else if(((GPIOC_IDR & (1U << 14)) != 0) && (pushed == 1))
-	{
-		pushed = 0;
+    // Extract pin 14 state via bit-masking and handle button debounce logic
+    if(((GPIOC_IDR & (1U << 14)) == 0) && (pushed == 0))
+    {
+        pushed = 1;
+        led = !led; // Toggle LED blinking mode
+    }
+    else if(((GPIOC_IDR & (1U << 14)) != 0) && (pushed == 1))
+    {
+        pushed = 0; // Reset button latch when released
+    }
 
-	}
-	if(led)
-	{
-		counter++;
-		if(counter == 15)
-		{
-			GPIOC_ODR ^= (1U << 13);
-			counter = 0;
-		}
-
-	}
-	else
-	{
-
-		GPIOC_ODR &= ~(1U << 13);
-		counter = 0;
-	}
-
+    // Handle LED output state machine
+    if(led)
+    {
+        counter++;
+        if(counter == 15)
+        {
+            GPIOC_ODR ^= (1U << 13); // Toggle LED on PC13
+            counter = 0;
+        }
+    }
+    else
+    {
+        GPIOC_ODR &= ~(1U << 13); // Force LED off
+        counter = 0;
+    }
 }
+```
