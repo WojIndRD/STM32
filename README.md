@@ -9,7 +9,7 @@ This project includes two custom-designed boards:
 
 ---
 
-### MCU Core Board Overview
+## MCU Core Board Overview
 The core board houses the microcontroller along with the necessary supporting circuitry required for operation, programming, and communication:
 
 * Microcontroller: STM32G431CBT6 (Arm® Cortex®-M4).
@@ -35,22 +35,12 @@ The core board houses the microcontroller along with the necessary supporting ci
 
 </div>
 
+
 ---
 
-### 🎯 Microcontroller & Hardware Allocation
-The **STM32G431CBT6** was selected specifically for its rich analog and motor-control peripheral set:
+##  Firmware
 
-* **Target Application:** High-speed motion control and CAN-bus telemetry.
-* **On-Board Interfaces:** FDCAN interface connected directly to an on-board physical transceiver (`SN65HVD230`) with bidirectional TVS diode protection.
-* **I/O Routing:** Motor control timers (PWM), quadrature encoder inputs, mixed-signal analog (ADC/DAC), and serial interfaces (I2C/SPI/USART) routed to 2.54 mm headers for platform modularity.
----
-
-## ⚡ Firmware: Pure Bare-Metal C (No HAL)
-
-All peripheral drivers and system initialization routines are written **from scratch at the hardware register level**:
-- **Philosophy:** No STM32Cube HAL or LL (Low-Layer) libraries. Direct manipulation of memory-mapped peripheral control registers via standard **CMSIS** core headers.
-- **Clock Tree Configuration:** Manual PLL setup to drive the MCU at max operating frequency (170 MHz) directly via the `RCC` registers.
-- **Deterministic Execution:** Zero abstraction overhead, minimal Flash footprint, and cycle-accurate peripheral management (GPIO, Timers, Interrupts via NVIC).
+Current Firmware Implementation: The most comprehensive bare-metal routine developed for the board so far, featuring timer-driven interrupts and non-blocking input state-machine logic.
 ```c
 #define RCC_APB1EN1 (*(volatile unsigned int*)(0x40021058)) // Peripheral clock enable for TIM6
 #define RCC_AHB2EN   (*(volatile unsigned int*)(0x4002104C)) // Peripheral clock enable for GPIOC
