@@ -9,7 +9,7 @@ This project includes two custom-designed boards:
 
 ---
 
-## MCU Core Board Overview
+## 1. MCU Core Board Overview
 The core board houses the microcontroller along with the necessary supporting circuitry required for operation, programming, and communication:
 
 * Microcontroller: STM32G431CBT6 (Arm® Cortex®-M4).
@@ -38,7 +38,7 @@ The core board houses the microcontroller along with the necessary supporting ci
 
 ---
 
-##  Firmware
+###  Firmware
 
 Current Firmware Implementation: The most comprehensive bare-metal routine developed for the board so far, featuring timer-driven interrupts and non-blocking input state-machine logic.
 ```c
@@ -122,3 +122,19 @@ void TIM6_DACUNDER_IRQHandler(void)
     }
 }
 ```
+## 2. Expansion Board (Hardware Design)
+
+The expansion board acts as a modular testbench and peripheral interface for the STM32 core platform. Designed with a **hierarchical schematic structure in KiCad**, the top-level sheet acts as a clean system orchestrator, cleanly routing bus signals and I/O lines into dedicated, decoupled functional sub-sheets.
+
+### 📐 Top-Level Architecture & Functional Blocks
+
+The main schematic partitions the microcontroller's peripheral capabilities into distinct hardware domains:
+
+* **GPIO (Outputs & Inputs):** 
+  * `OUTPUTS`: Multi-channel diagnostic LED array with dedicated current-limiting resistors.
+  * `INPUT`: Pushbutton input matrix featuring dedicated domains for both raw hardware lines and filtered circuits.
+* **ADC (Analog-to-Digital Conversion):** Dedicated analog domain for variable transducers, potentiometers, and ambient sensors.
+* **PWM (Motion & Power Control):** High-speed timer outputs configured for H-Bridge motor driving, quadrature encoder feedback channels, and status monitoring.
+* **DAC (Digital-to-Analog Conversion):** Analog signal synthesis routed to passive filter networks for dynamic control theory validation.
+* **COMMUNICATION:** Synchronous and asynchronous serial buses (I2C, SPI) routed to sensor and display interfaces.
+* **Interconnect & Probing Headers:** Comprehensive dual-row pin breakout distributing power rails (`+3.3V`, `+5V`, `GND`) and signals, allowing simultaneous inter-board wiring and non-intrusive oscilloscope probing.
