@@ -125,5 +125,12 @@ void TIM6_DACUNDER_IRQHandler(void)
 ## 2. Expansion Board (Hardware Design)
 
 The expansion board acts as a modular testbench and peripheral interface for the STM32 core platform. Designed with a **hierarchical schematic structure in KiCad**, the top-level sheet acts as a clean system orchestrator, cleanly routing bus signals and I/O lines into dedicated, decoupled functional sub-sheets.
+<div align="center">
+
 
 <img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/fab72dbf-740a-4aab-a3f6-5526e5e716fb" />
+
+
+
+</div>
+
