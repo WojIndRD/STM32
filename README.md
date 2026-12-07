@@ -9,15 +9,15 @@ This project includes two custom-designed boards:
 
 ---
 
-1. MCU Core Board Overview
+### MCU Core Board Overview
 The core board houses the microcontroller along with the necessary supporting circuitry required for operation, programming, and communication:
 
-Microcontroller: STM32G431CBT6 (Arm® Cortex®-M4).
-Clock Source: External crystal oscillator providing a precise reference clock for the core and PLL.
-Communication: On-board CAN-bus physical layer transceiver (transmitter/receiver) with ESD/TVS line protection.
-Power Management: USB-C power input with an on-board low-dropout linear regulator (LDO) providing a stable 3.3V rail.
-Programming & Debugging: Dedicated SWD (Serial Wire Debug) header for flashing and real-time debugging.
-I/O Breakout: Dual-row female pin headers breaking out programmable GPIO pins and peripheral buses to external circuits.
+* Microcontroller: STM32G431CBT6 (Arm® Cortex®-M4).
+* Clock Source: External crystal oscillator providing a precise reference clock for the core and PLL.
+* Communication: On-board CAN-bus physical layer transceiver (transmitter/receiver) with ESD/TVS line protection.
+* Power Management: USB-C power input with an on-board low-dropout linear regulator (LDO) providing a stable 3.3V rail.
+* Programming & Debugging: Dedicated SWD (Serial Wire Debug) header for flashing and real-time debugging.
+* I/O Breakout: Dual-row female pin headers breaking out programmable GPIO pins and peripheral buses to external circuits.
 ### PCB Design & Stackup
 - **Layer Count:** 4-Layer Stackup optimized for signal integrity and low-impedance power delivery:
   - `Layer 1 (Top):` High-speed signals & debug traces
