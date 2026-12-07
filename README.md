@@ -1,7 +1,10 @@
 # STM32G4 Development & Expansion Board Platform
 
 
-A custom, high-reliability development platform featuring the **STM32G431CBT6** microcontroller (Arm Cortex-M4 with FPU @ 170 MHz). Designed from scratch in **KiCad**, manually assembled, and programmed strictly in **bare-metal C** (direct register manipulation via CMSIS, completely eliminating HAL overhead).
+This project includes two custom-designed boards:
+
+MCU Core Board: Houses the STM32 microcontroller, programmed strictly in bare-metal C using STM32CubeIDE.
+Expansion Board: Integrates various sensors and actuators (LEDs, buttons, motor driver, etc.) to interface directly with the physical world.
 
 ---
 
