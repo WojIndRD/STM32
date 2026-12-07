@@ -1,4 +1,5 @@
-# STM32G431CBT6 Custom 4-Layer Development Board & Bare-Metal Firmware
+# STM32G4 Development & Expansion Board Platform
+
 
 A custom, high-reliability development platform featuring the **STM32G431CBT6** microcontroller (Arm Cortex-M4 with FPU @ 170 MHz). Designed from scratch in **KiCad**, manually assembled, and programmed strictly in **bare-metal C** (direct register manipulation via CMSIS, completely eliminating HAL overhead).
 
