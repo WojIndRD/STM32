@@ -19,16 +19,11 @@ The core board houses the microcontroller along with the necessary supporting ci
 * Programming & Debugging: Dedicated SWD (Serial Wire Debug) header for flashing and real-time debugging.
 * I/O Breakout: Dual-row female pin headers breaking out programmable GPIO pins and peripheral buses to external circuits.
 ### PCB Design & Stackup
-- **Layer Count:** 4-Layer Stackup optimized for signal integrity and low-impedance power delivery:
-  - `Layer 1 (Top):` High-speed signals & debug traces
-  - `Layer 2 (Inner 1):` Solid uninterrupted Ground plane (GND)
-  - `Layer 3 (Inner 2):` Power plane (VCC) & distributed power routing
-  - `Layer 4 (Bottom):` Low-speed signals & auxiliary return paths
-- **EDA Suite:** Designed and routed in **KiCad**.
-- **Design for Assembly & Rework (DFA):** 
-  - Passive components selected in **0805 (2012 Metric)** packages for high thermal stability, manual inspection, and ease of rework in a laboratory environment.
-  - Fully hand-soldered using precision micro-soldering equipment and hot-air rework techniques.
-
+* **Layer Count:** 4-Layer Stackup designed for signal integrity and low-impedance power delivery:
+  * **Layer 1 (Top):** High-speed signals, CAN traces, and test breakouts.
+  * **Layer 2 (Inner 1):** Solid uninterrupted Ground plane (GND).
+  * **Layer 3 (Inner 2):** Power pours (+3.3V, +5V, analog rail) with localized secondary signal routing.
+  * **Layer 4 (Bottom):** Low-speed signals and auxiliary return paths.
 
 
 
