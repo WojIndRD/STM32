@@ -27,7 +27,7 @@ The core board houses the microcontroller along with the necessary supporting ci
 
 
 
-	<img width="743" height="515" alt="image" src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" />
+	   <img width="743" height="515" alt="image" src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" />
 
 
 
