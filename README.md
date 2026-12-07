@@ -26,8 +26,11 @@ The core board houses the microcontroller along with the necessary supporting ci
   * **Layer 4 (Bottom):** Low-speed signals and auxiliary return paths.
 
 
+<div align="center">
 
-	   <img width="743" height="515" alt="image" src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" />
+| KiCad Schematic | Assembled Hardware |
+| :---: | :---: |
+	   <img  src="https://github.com/user-attachments/assets/3e71d9a8-7b60-43b0-9a5b-f29d78dd3d18" width="450" alt="Core Board Schematic" />
 
 	   <img width="3072" height="4096" alt="1796498860404-e2eb4d0b-1217-4f80-bba1-ea8793aa44b9-17964987620663355218267236988821" src="https://github.com/user-attachments/assets/ee2353ba-7625-4f43-acd7-59888447ba22" />
 
