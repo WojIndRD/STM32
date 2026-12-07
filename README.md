@@ -3,8 +3,9 @@
 
 This project includes two custom-designed boards:
 
-*MCU Core Board: Houses the STM32 microcontroller, programmed strictly in bare-metal C using STM32CubeIDE.
-*Expansion Board: Integrates various sensors and actuators (LEDs, buttons, motor driver, etc.) to interface directly with the physical world."*
+* MCU Core Board: Houses the STM32 microcontroller, programmed strictly in bare-metal C using STM32CubeIDE.
+  
+* Expansion Board: Integrates various sensors and actuators (LEDs, buttons, motor driver, etc.) to interface directly with the physical world.
 
 ---
 
