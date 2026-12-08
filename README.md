@@ -139,4 +139,5 @@ The expansion board acts as a modular testbench and peripheral interface for the
 ### GPIO(INPUTS)
 ### ADC
 ### PWM
-### COMUNICATION 
+### DAC
+### Comunication (SPI and I2C)
