@@ -136,5 +136,3 @@ The expansion board acts as a modular testbench and peripheral interface for the
 </div>
 
 ###GPIO(OUTPUTS)
-
-###GPIO(INTPUTS)
