@@ -141,7 +141,7 @@ The expansion board acts as a modular testbench and peripheral interface for the
 * **Application:** Visual status telemetry, binary state decoding, shift-register simulation, and multi-state system machine output indication.
 ### GPIO(Inputs)
 * **Dual-Topology Pushbutton Interface:**
-  * **Hardware-Debounced Inputs (5 channels):** Integrated passive RC low-pass filters ($R = 10\text{ k}\Omega$, $C = 100\text{ nF}$, $\tau = 1\text{ ms}$) providing clean mechanical contact transition edges, eliminating bounce-induced spurious trigger interrupts.
+    * **Hardware-Debounced Inputs (5 channels):** Parallel shunt capacitors ($C = 100\text{ nF}$) operating in conjunction with the STM32 internal pull-up silicon resistors ($R_{PU} \approx 40\text{ k}\Omega$), forming an asymmetric low-pass RC network ($\tau \approx 4\text{ ms}$). This suppresses contact bounce without additional external resistor BOM overhead
   * **Raw Digital Inputs (5 channels):** Direct connection to MCU GPIOs for benchmarking software debounce state machines, edge-detection algorithms, and timer-polled input filtering.
 * **Active-Low Configuration:** Pull-up biased lines ensuring a deterministic logic state during high-impedance (Hi-Z) states.
 ### ADC
