@@ -145,6 +145,12 @@ The expansion board acts as a modular testbench and peripheral interface for the
   * **Raw Digital Inputs (5 channels):** Direct connection to MCU GPIOs for benchmarking software debounce state machines, edge-detection algorithms, and timer-polled input filtering.
 * **Active-Low Configuration:** Pull-up biased lines ensuring a deterministic logic state during high-impedance (Hi-Z) states.
 ### ADC
+The analog front-end sub-sheet interfaces variable resistive sensors to the internal SAR ADC channels of the STM32G4. It provides a multi-channel hardware testbench for continuous scanning, multi-channel DMA streaming, sampling capacitor settling evaluation, and software linearization.
+
+* **Sensor Topologies & Channel Allocation:**
+  * **5x Linear Potentiometers:** Independent ratiometric voltage dividers spanning $0\text{ V}$ to $3.3\text{ V}$. Configured to validate multi-channel ADC sequence scanning, DMA circular buffer transfers, Analog Watchdog (AWD) threshold interrupts, and multi-variable parameter tuning without CPU polling overhead.
+  * **1x NTC Thermistor Network:** Passive half-bridge voltage divider paired with a fixed series bias resistor. Implemented as a hardware platform for non-linear temperature acquisition, designed for algorithmic linearization benchmarking (Beta parameter formulation, Look-Up Tables with linear interpolation, or Steinhart-Hart equation).
+  * **1x Photoresistor (LDR) Network:** Passive voltage divider with a fixed bias resistor converting ambient light intensity into a variable analog voltage level. Used for dynamic range testing, light-level threshold triggers, and discrete low-pass digital filter validation (e.g., moving-average or single-pole IIR filters).
 ### PWM
 ### DAC
 ### Communication (SPI and I2C)
