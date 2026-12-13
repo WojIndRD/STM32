@@ -263,7 +263,7 @@ The communication sub-sheet hosts serial digital bus infrastructure for telemetr
 <div align="center">
 
 
-<img width="775" height="491" alt="image" src="https://github.com/user-attachments/assets/5b43f878-997a-4ec7-8581-fa4226a0453f" />
+<img width="722" height="485" alt="image" src="https://github.com/user-attachments/assets/16a77932-b7b3-47cf-92c1-d863b470bd79" />
 
 
 
