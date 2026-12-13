@@ -129,7 +129,8 @@ The expansion board acts as a modular testbench and peripheral interface for the
 <div align="center">
 
 
-<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/fab72dbf-740a-4aab-a3f6-5526e5e716fb" />
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/1859d6a7-b578-48b7-97cd-cc6c6ed9f126" />
+
 
 
 
